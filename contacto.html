@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — DCN Autopartes</title>
+<meta name="description" content="Contáctenos para cotizaciones, asesoría técnica o información comercial. Especialistas en repuestos para vehículos europeos en Colombia.">
+<link rel="icon" href="https://www.dcnautopartes.com/assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.contact-page-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 900px) { .contact-page-grid { grid-template-columns: 1fr; } }
+
+.contact-info-section { display: flex; flex-direction: column; gap: 32px; }
+
+.contact-info-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.contact-info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-info-block h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+
+.contact-info-block p {
+  font-size: 15px;
+  color: var(--gray-light);
+  line-height: 1.6;
+}
+
+.contact-info-block a {
+  color: var(--red);
+  transition: color 0.3s ease;
+}
+
+.contact-info-block a:hover { color: var(--white); }
+
+.contact-portals {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--gray-light);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.portal-btn:hover {
+  border-color: var(--red);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.contact-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--whatsapp);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 8px;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+  width: fit-content;
+}
+
+.contact-wa-link:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 40px rgba(37, 211, 102, 0.3);
+}
+
+.contact-wa-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+.contact-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.map-section {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <img src="https://www.dcnautopartes.com/assets/images/logo-white.png" alt="DCN">
+  <div class="loader-bar"></div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="https://www.dcnautopartes.com/assets/images/logo-white.png" alt="DCN Autopartes">
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li class="nav-dropdown">
+      <a href="nosotros.html">Nosotros</a>
+      <div class="nav-dropdown-menu">
+        <a href="nosotros.html">Quiénes Somos</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+      </div>
+    </li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li class="nav-dropdown">
+      <a href="marcas.html">Marcas</a>
+      <div class="nav-dropdown-menu">
+        <a href="marcas/mahle.html">MAHLE</a>
+        <a href="marcas/ina.html">INA</a>
+      </div>
+    </li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contacto.html" class="active">Contacto</a></li>
+    <li>
+      <a href="https://wa.link/npimun" class="nav-wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </li>
+  </ul>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb reveal">
+      <a href="index.html">Inicio</a>
+      <span class="sep">▸</span>
+      <span>Contacto</span>
+    </div>
+    <h1 class="section-title reveal reveal-delay-1"><em>Contáctenos</em></h1>
+    <p class="section-desc reveal reveal-delay-2">Nuestro equipo de asesores especializados está listo para atender sus solicitudes de forma rápida y eficiente. Cotizaciones, asesoría técnica o información comercial.</p>
+  </div>
+</section>
+
+<!-- Contact Content -->
+<section class="section" style="background:var(--black)">
+  <div class="contact-page-grid">
+
+    <!-- Left: Contact Info -->
+    <div class="contact-info-section">
+      <a href="https://wa.link/npimun" class="contact-wa-link reveal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escríbenos por WhatsApp
+      </a>
+
+      <div class="contact-info-block reveal reveal-delay-1">
+        <div class="contact-info-icon">📞</div>
+        <div>
+          <h4>Teléfono</h4>
+          <p>+57 318 338 2381<br>PBX: 607 697 3080</p>
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal reveal-delay-2">
+        <div class="contact-info-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p><a href="mailto:direccioncomercial@dcnautopartes.com">direccioncomercial@dcnautopartes.com</a><br>
+          <a href="mailto:ventasmercadeo1@dcnautopartes.com">ventasmercadeo1@dcnautopartes.com</a></p>
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal reveal-delay-2">
+        <div class="contact-info-icon">💬</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a href="https://wa.link/npimun" target="_blank">+57 318 338 2381</a></p>
+        </div>
+      </div>
+
+      <div class="contact-divider"></div>
+
+      <div class="contact-info-block reveal reveal-delay-3">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <h4>Bucaramanga — Sede Principal</h4>
+          <p>Calle 73 #41W-173, Parque Industrial Provincia de Soto 2, Bodegas 4 y 5, Bucaramanga</p>
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal reveal-delay-3">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <h4>Bogotá — Imporbrake</h4>
+          <p>Centro de distribución Bogotá<br><a href="https://www.imporbrake.com" target="_blank">www.imporbrake.com</a></p>
+        </div>
+      </div>
+
+      <div class="contact-divider"></div>
+
+      <div class="reveal reveal-delay-4">
+        <h4 style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:16px">Portales en Línea</h4>
+        <div class="contact-portals">
+          <a href="http://crm.dcnsas.co/" class="portal-btn" target="_blank" rel="noopener">🔐 Portal CRM</a>
+          <a href="https://dcn.agr.siesadigital.net" class="portal-btn" target="_blank" rel="noopener">💳 Portal de Pagos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Contact Form -->
+    <div class="contact-form reveal reveal-delay-2">
+      <h3>Envíenos un Mensaje</h3>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+57 318 338 2381">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Describe tu consulta, el repuesto que necesitas, modelo del vehículo, año..." required></textarea>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="privacy" required>
+          <label for="privacy">Acepto la <a href="privacidad.html">política de privacidad</a> y tratamiento de datos personales</label>
+        </div>
+        <button type="submit" class="btn-primary form-submit">Enviar Mensaje</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Google Maps -->
+  <div class="map-section">
+    <div class="map-container reveal">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.2!2d-73.13!3d7.12!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e683f9f1b3e6b1d%3A0x0!2sCalle%2073%20%2341W-173%2C%20Bucaramanga!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="accent-line"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="https://www.dcnautopartes.com/assets/images/logo-white.png" alt="DCN Autopartes">
+      <p>Especialistas en repuestos para vehículos europeos desde 1989. Distribuidor autorizado de las mejores marcas del mercado automotriz.</p>
+      <div class="footer-groupauto">🌐 Miembro de Red Groupauto</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="marcas.html">Marcas</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="catalogo.html">Venta Mayorista</a></li>
+        <li><a href="https://dcn.agr.siesadigital.net" target="_blank">Portal de Pagos</a></li>
+        <li><a href="http://crm.dcnsas.co/" target="_blank">Entrada CRM</a></li>
+        <li><a href="https://www.imporbrake.com" target="_blank">Imporbrake</a></li>
+        <li><a href="contacto.html">PQRS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Síguenos</h4>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/dcnautopartes/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://www.youtube.com/@DCNAutopartes" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://www.facebook.com/dcnautopartes/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://www.linkedin.com/company/dcnautopartes" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 DCN Autopartes S.A.S. Todos los derechos reservados.</p>
+    <div class="footer-bottom-links">
+      <a href="privacidad.html">Política de Privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.link/npimun" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="back-top" id="backTop">↑</div>
+
+<script src="script.js"></script>
+</body>
+</html>
